@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz de História – 5º ano</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo principal</a>
+
+  <header class="topo">
+    <h1>Quiz de História – 5º ano</h1>
+  </header>
+
+  <aside aria-label="Configurações de acessibilidade" class="config-area">
+    <details open>
+      <summary>Configurações de acessibilidade</summary>
+      <div class="config-grade">
+        <div class="grupo" role="group" aria-label="Tamanho da letra">
+          <button type="button" id="fonte-menos" class="btn sec">Diminuir fonte (A−)</button>
+          <button type="button" id="fonte-mais" class="btn sec">Aumentar fonte (A+)</button>
+        </div>
+        <button type="button" id="sw-espaco" class="btn sec sw" role="switch" aria-checked="false">
+          Mais espaço entre linhas <span class="estado" aria-hidden="true">Desligado</span>
+        </button>
+        <button type="button" id="sw-contraste" class="btn sec sw" role="switch" aria-checked="false">
+          Alto contraste <span class="estado" aria-hidden="true">Desligado</span>
+        </button>
+        <button type="button" id="sw-auto" class="btn sec sw" role="switch" aria-checked="false">
+          Leitura por voz automática <span class="estado" aria-hidden="true">Desligado</span>
+        </button>
+        <div class="campo">
+          <label for="vel">Velocidade da voz</label>
+          <select id="vel">
+            <option value="0.7">Lenta</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.3">Rápida</option>
+          </select>
+        </div>
+        <button type="button" id="restaurar" class="btn sec">Restaurar configurações padrão</button>
+      </div>
+      <p id="aviso-config" class="aviso" role="status"></p>
+    </details>
+  </aside>
+
+  <main id="principal" tabindex="-1">
+    <!-- Tela inicial -->
+    <section id="tela-inicio" aria-labelledby="titulo-inicio" class="cartao">
+      <h2 id="titulo-inicio">Vamos testar o que você sabe?</h2>
+      <p>São 10 perguntas sobre História. Cada uma tem 4 alternativas: A, B, C e D.
+         Você pode ouvir cada pergunta em voz alta e usar o teclado (Tab e Enter) para responder.</p>
+      <button type="button" id="btn-iniciar" class="btn grande">Começar quiz</button>
+    </section>
+
+    <!-- Tela do quiz -->
+    <section id="tela-quiz" aria-labelledby="pergunta" class="cartao" hidden>
+      <p id="progresso" class="progresso">Pergunta 1 de 10</p>
+      <progress id="barra" max="10" value="1" aria-hidden="true"></progress>
+
+      <div class="grupo voz" role="group" aria-label="Leitura por voz">
+        <button type="button" id="btn-ouvir" class="btn grande">🔊 Ouvir pergunta</button>
+        <button type="button" id="btn-repetir" class="btn sec">Repetir leitura</button>
+        <button type="button" id="btn-parar" class="btn sec">Parar leitura</button>
+      </div>
+      <p id="estado-voz" class="aviso"></p>
+
+      <h2 id="pergunta" class="pergunta" tabindex="-1"></h2>
+      <ul id="alternativas" class="alternativas" aria-label="Alternativas"></ul>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <button type="button" id="btn-proxima" class="btn grande" hidden>Próxima pergunta</button>
+    </section>
+
+    <!-- Tela final -->
+    <section id="tela-final" aria-labelledby="titulo-final" class="cartao" hidden>
+      <h2 id="titulo-final" tabindex="-1">Quiz finalizado!</h2>
+      <p id="resumo" class="resumo"></p>
+      <ul class="placar">
+        <li id="res-acertos"></li>
+        <li id="res-erros"></li>
+      </ul>
+      <button type="button" id="btn-refazer" class="btn grande">Refazer quiz</button>
+    </section>
+  </main>
+
+  <footer class="rodape"><p>Dica: pressione Esc para parar a leitura da voz.</p></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
